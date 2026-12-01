@@ -1,0 +1,19 @@
+# Datasets & archives
+*.csv
+*.zip
+
+# Secrets & credentials
+kaggle.json
+.env
+
+# Python & Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# Saved heavy model weights
+saved_model/
+*.h5
+*.bin
