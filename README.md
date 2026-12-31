@@ -1,5 +1,7 @@
 # Bengali Fake News Detection (ML Baselines & DistilBERT)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/limon-hasan/bengali-fake-news-detection/blob/main/notebooks/colab-bangla-fake-news-detection.ipynb)
+
 An end-to-end Natural Language Processing (NLP) project for detecting Bengali fake news articles on an imbalanced real-world dataset, progressing from TF-IDF machine learning baselines and SMOTE oversampling to a fine-tuned Multilingual **DistilBERT** transformer.
 
 ## Key Highlights
@@ -52,7 +54,7 @@ An end-to-end Natural Language Processing (NLP) project for detecting Bengali fa
 
 ## How to Run (Google Colab Recommended)
 
-1. Clone the repository:
+1. Click the **Open in Colab** badge above, or clone the repository locally:
    ```bash
    git clone [https://github.com/limon-hasan/bengali-fake-news-detection.git](https://github.com/limon-hasan/bengali-fake-news-detection.git)
    ```
