@@ -57,4 +57,4 @@ An end-to-end Natural Language Processing (NLP) project for detecting Bengali fa
    git clone [https://github.com/limon-hasan/bengali-fake-news-detection.git](https://github.com/limon-hasan/bengali-fake-news-detection.git)
    ```
 2. Download `Authentic-48K.csv` and `Fake-1K.csv` from the [BanFakeNews Kaggle dataset](https://www.kaggle.com/datasets/cryptexcode/banfakenews).
-3. Open `notebooks/bengali_fake_news_detection.ipynb` in Google Colab (T4 GPU runtime recommended for DistilBERT fine-tuning), mount/upload the dataset, and run all cells sequentially.
+3. Open `notebooks/colab-bangla-fake-news-detection.ipynb` in Google Colab (T4 GPU runtime recommended for DistilBERT fine-tuning), mount/upload the dataset, and run all cells sequentially.
