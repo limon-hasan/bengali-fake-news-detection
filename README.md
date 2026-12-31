@@ -26,22 +26,22 @@ An end-to-end Natural Language Processing (NLP) project for detecting Bengali fa
 | Random Forest (`n=100`)     | TF-IDF (5,000)     | None      |   98.12%   |      0.99      |    0.30     |     0.46      |   0.73   |
 | **Random Forest (`n=100`)** | **TF-IDF (5,000)** | **SMOTE** | **97.99%** |    **0.78**    |  **0.34**   |   **0.48**    | **0.73** |
 
-- **Accuracy Paradox Takeaway:** Baseline Logistic Regression achieved `97.93%` accuracy yet misclassified `197` out of `267` fake articles as real (`TN=70, FP=197, FN=10, TP=9,719`). Applying SMOTE improved minority-class recall from `0.30` to `0.34` and Fake F1-score to `0.48` on the untouched real-world test set.
+- **Accuracy Paradox Takeaway:** Baseline Logistic Regression achieved `97.93%` accuracy yet misclassified `197` out of `267` fake articles as real (`TN=70, FP=197, FN=10, TP=9,719`). Applying SMOTE to Random Forest improved minority-class recall from `0.30` to `0.34` and Fake F1-score to `0.48` on the untouched real-world test set.
 
 ### 2. Deep Learning Model (`distilbert-base-multilingual-cased`, Balanced 50/50 Split)
 
 |   Epoch   | Train Loss | Train Accuracy |  Val Loss  | Val Accuracy |
 | :-------: | :--------: | :------------: | :--------: | :----------: |
-|   1 / 3   |   0.6460   |     60.06%     |   0.6239   |    60.58%    |
-|   2 / 3   |   0.5052   |     75.12%     |   0.5710   |    70.19%    |
-| **3 / 3** | **0.4229** |   **80.51%**   | **0.5745** |  **72.50%**  |
+|   1 / 3   |   0.6484   |     59.96%     |   0.6314   |    62.31%    |
+|   2 / 3   |   0.5374   |     71.56%     |   0.5774   |    69.04%    |
+| **3 / 3** | **0.4468** |   **78.54%**   | **0.5254** |  **74.81%**  |
 
 - **Configuration:** `max_length=128`, `batch_size=16`, Adam (`lr=3e-5`), SparseCategoricalCrossentropy (`from_logits=True`), punctuation stripped prior to tokenization.
 
 ## Key Engineering Insights & Limitations
 
 - **Style vs. Factual Verification:** Because the classifier is trained purely on article text without external knowledge retrieval, short factual-sounding false statements (e.g., _"ডোনাল্ড ট্রাম্প মারা গেছেন"_) can be predicted as Real (`72.08%` confidence) since they stylistically resemble standard breaking-news headlines rather than clickbait rumors.
-- **Data Scarcity in Undersampling:** Dynamic undersampling gives an unbiased 50/50 evaluation but restricts DistilBERT to ~2.6K total articles, causing mild overfitting after Epoch 2 (`val_loss` rising slightly from `0.5710` to `0.5745`).
+- **Data Scarcity in Undersampling:** Dynamic undersampling gives an unbiased 50/50 evaluation but restricts DistilBERT to ~2.6K total articles (`1,299` per class), limiting its upper bound compared to training on a larger balanced corpus.
 
 ## Tech Stack
 
@@ -54,5 +54,7 @@ An end-to-end Natural Language Processing (NLP) project for detecting Bengali fa
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/limon-hasan/bengali-fake-news-detection.git
+   git clone [https://github.com/limon-hasan/bengali-fake-news-detection.git](https://github.com/limon-hasan/bengali-fake-news-detection.git)
    ```
+2. Download `Authentic-48K.csv` and `Fake-1K.csv` from the [BanFakeNews Kaggle dataset](https://www.kaggle.com/datasets/cryptexcode/banfakenews).
+3. Open `notebooks/bengali_fake_news_detection.ipynb` in Google Colab (T4 GPU runtime recommended for DistilBERT fine-tuning), mount/upload the dataset, and run all cells sequentially.
